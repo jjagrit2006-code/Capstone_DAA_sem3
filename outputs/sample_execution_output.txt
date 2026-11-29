@@ -1,0 +1,32 @@
+Sorted Parcels (Priority desc, Deadline asc):
+  P106 -> Dest: Sector_B, Prio: 10, Deadline: 1.0h, Wt: 2kg, Val: 85
+  P103 -> Dest: Sector_C, Prio: 9, Deadline: 1.5h, Wt: 3kg, Val: 95
+  P101 -> Dest: Sector_A, Prio: 9, Deadline: 2.0h, Wt: 4kg, Val: 120
+  P108 -> Dest: Sector_E, Prio: 8, Deadline: 2.5h, Wt: 3kg, Val: 90
+  P105 -> Dest: Sector_E, Prio: 8, Deadline: 3.0h, Wt: 4kg, Val: 105
+  P102 -> Dest: Sector_B, Prio: 7, Deadline: 4.0h, Wt: 5kg, Val: 100
+  P107 -> Dest: Sector_D, Prio: 6, Deadline: 5.0h, Wt: 7kg, Val: 130
+  P104 -> Dest: Sector_D, Prio: 5, Deadline: 6.0h, Wt: 6kg, Val: 110
+
+Selected Parcels for Trip (Capacity = 15kg):
+  P103 (Dest: Sector_C, Wt: 3kg, Val: 95)
+  P101 (Dest: Sector_A, Wt: 4kg, Val: 120)
+  P108 (Dest: Sector_E, Wt: 3kg, Val: 90)
+  P105 (Dest: Sector_E, Wt: 4kg, Val: 105)
+
+Total Weight: 14kg | Max Value: 410
+Delivery Route: Depot -> Sector_A -> Sector_C -> Sector_E -> Sector_E -> Depot
+Total Route Cost: 28.0 mins
+Timings (ms): {'merge_sort_ms': 0.0325, 'knapsack_dp_ms': 0.0526, 'routing_ms': 0.0935}
+
+N Parcels    MergeSort (ms)   Knapsack DP (ms)   Dijkstra+TSP (ms) 
+------------------------------------------------------------------
+10           0.0570           0.2790             0.5831            
+25           0.2562           0.6305             1.5261            
+50           0.3868           0.9577             3.8421            
+100          0.5390           1.1465             5.8303            
+200          2.1257           2.8071             6.5957            
+350          2.7546           6.7295             8.4612            
+500          3.9589           6.2767             8.0494            
+
+Saved runtime chart to: charts/runtime_comparison.png

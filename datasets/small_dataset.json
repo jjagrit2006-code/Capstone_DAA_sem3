@@ -1,0 +1,126 @@
+{
+  "description": "Small city courier network (6 nodes, 8 parcels)",
+  "depot": "Depot",
+  "capacity_kg": 15,
+  "nodes": [
+    "Depot",
+    "Sector_A",
+    "Sector_B",
+    "Sector_C",
+    "Sector_D",
+    "Sector_E"
+  ],
+  "edges": [
+    [
+      "Depot",
+      "Sector_A",
+      4
+    ],
+    [
+      "Depot",
+      "Sector_B",
+      7
+    ],
+    [
+      "Sector_A",
+      "Sector_B",
+      2
+    ],
+    [
+      "Sector_A",
+      "Sector_C",
+      6
+    ],
+    [
+      "Sector_B",
+      "Sector_C",
+      3
+    ],
+    [
+      "Sector_B",
+      "Sector_D",
+      8
+    ],
+    [
+      "Sector_C",
+      "Sector_D",
+      4
+    ],
+    [
+      "Sector_C",
+      "Sector_E",
+      5
+    ],
+    [
+      "Sector_D",
+      "Sector_E",
+      3
+    ]
+  ],
+  "parcels": [
+    {
+      "parcel_id": "P101",
+      "priority": 9,
+      "deadline_hr": 2.0,
+      "weight_kg": 4,
+      "value": 120,
+      "destination": "Sector_A"
+    },
+    {
+      "parcel_id": "P102",
+      "priority": 7,
+      "deadline_hr": 4.0,
+      "weight_kg": 5,
+      "value": 100,
+      "destination": "Sector_B"
+    },
+    {
+      "parcel_id": "P103",
+      "priority": 9,
+      "deadline_hr": 1.5,
+      "weight_kg": 3,
+      "value": 95,
+      "destination": "Sector_C"
+    },
+    {
+      "parcel_id": "P104",
+      "priority": 5,
+      "deadline_hr": 6.0,
+      "weight_kg": 6,
+      "value": 110,
+      "destination": "Sector_D"
+    },
+    {
+      "parcel_id": "P105",
+      "priority": 8,
+      "deadline_hr": 3.0,
+      "weight_kg": 4,
+      "value": 105,
+      "destination": "Sector_E"
+    },
+    {
+      "parcel_id": "P106",
+      "priority": 10,
+      "deadline_hr": 1.0,
+      "weight_kg": 2,
+      "value": 85,
+      "destination": "Sector_B"
+    },
+    {
+      "parcel_id": "P107",
+      "priority": 6,
+      "deadline_hr": 5.0,
+      "weight_kg": 7,
+      "value": 130,
+      "destination": "Sector_D"
+    },
+    {
+      "parcel_id": "P108",
+      "priority": 8,
+      "deadline_hr": 2.5,
+      "weight_kg": 3,
+      "value": 90,
+      "destination": "Sector_E"
+    }
+  ]
+}

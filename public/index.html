@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourierFlow · Dispatch & Route Optimization Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <div class="workspace-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">CourierFlow</div>
+            <div class="brand-tag">DAA Logistics Studio</div>
+          </div>
+        </div>
+
+        <div class="scenario-card-side">
+          <div class="sidebar-section-label" style="padding:0;margin:0">Active Network</div>
+          <select id="dataset-select" class="select-field" aria-label="Select Network Dataset"></select>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-save-scenario" class="btn btn-sm" style="flex:1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              Save As
+            </button>
+            <button id="btn-log-run" class="btn btn-sm" style="flex:1" title="Persist current plan to dispatch history">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 8v4l3 3" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+              Log Run
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-label">Workspace</div>
+          <nav class="nav-stack" role="tablist">
+            <button class="nav-item active" data-tab="dispatch" role="tab">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                <span>Live Dispatch</span>
+              </span>
+              <span class="nav-kbd">1</span>
+            </button>
+
+            <button class="nav-item" data-tab="inspector" role="tab">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                </svg>
+                <span>Algorithm Studio</span>
+              </span>
+              <span class="nav-kbd">2</span>
+            </button>
+
+            <button class="nav-item" data-tab="benchmark" role="tab">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3v18h18" />
+                  <path d="M18 9l-5 5-4-4-3 3" />
+                </svg>
+                <span>Benchmark Lab</span>
+              </span>
+              <span class="nav-kbd">3</span>
+            </button>
+
+            <button class="nav-item" data-tab="history" role="tab">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span>History &amp; JSON</span>
+              </span>
+              <span class="nav-kbd">4</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="pipeline-mini-status">
+          <div style="font-weight:700;font-size:11px;color:var(--text-secondary);margin-bottom:2px">STAGE TELEMETRY
+          </div>
+          <div class="mini-row"><span>Merge Sort</span><strong id="time-sort" class="mono">0.00 ms</strong></div>
+          <div class="mini-row"><span>0/1 Knapsack DP</span><strong id="time-dp" class="mono">0.00 ms</strong></div>
+          <div class="mini-row"><span>Dijkstra + TSP</span><strong id="time-route" class="mono">0.00 ms</strong></div>
+          <div class="mini-row" style="border-top:1px solid var(--border);padding-top:5px;margin-top:2px;">
+            <span>Total Pipeline</span><strong id="time-total" class="mono" style="color:var(--emerald)">0.00
+              ms</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Utility Bar -->
+      <header class="utility-bar">
+        <div class="breadcrumb-wrap">
+          <button id="btn-mobile-menu" class="btn btn-icon mobile-menu-btn" aria-label="Toggle Menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <h1 id="view-heading" class="page-title">Live Dispatch</h1>
+          <span class="breadcrumb-sep">/</span>
+          <span id="scenario-desc" class="scenario-subtitle">Loading network...</span>
+        </div>
+
+        <div class="utility-actions">
+          <span id="engine-status" class="status-badge">
+            <span class="dot"></span>
+            <span id="engine-status-text">Engine Ready</span>
+          </span>
+
+          <button id="btn-run-plan" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Optimize Plan
+          </button>
+
+          <button id="btn-theme" class="btn btn-icon" title="Switch Theme" aria-label="Switch Theme">
+            <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <!-- Executive KPI Strip -->
+        <section class="kpi-strip" aria-label="Dispatch Metrics">
+          <div class="metric-card">
+            <div class="metric-head">
+              <span class="metric-label">MAX DELIVERY VALUE</span>
+              <span id="kpi-selected-badge" class="pill pill-emerald">0 / 0 loaded</span>
+            </div>
+            <div class="metric-val-row">
+              <span id="kpi-value" class="metric-val tabular">0</span>
+              <span id="kpi-value-density" class="metric-meta mono">0.0 pts/kg</span>
+            </div>
+            <div class="metric-meta">Optimal 0/1 Knapsack DP yield</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-head">
+              <span class="metric-label">PAYLOAD UTILIZATION</span>
+              <span id="kpi-cap-pct" class="pill pill-accent">0%</span>
+            </div>
+            <div class="metric-val-row">
+              <span id="kpi-weight" class="metric-val tabular">0 / 15 kg</span>
+              <span id="kpi-slack" class="metric-meta mono">0 kg free</span>
+            </div>
+            <div class="meter-track">
+              <div id="kpi-weight-bar" class="meter-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-head">
+              <span class="metric-label">CLOSED ROUTE DURATION</span>
+              <span id="kpi-twoopt-badge" class="pill pill-muted">NN-TSP</span>
+            </div>
+            <div class="metric-val-row">
+              <span id="kpi-route-cost" class="metric-val tabular">0.0 mins</span>
+              <span id="kpi-stops-count" class="metric-meta mono">0 legs</span>
+            </div>
+            <div id="kpi-route-preview" class="metric-meta mono"
+              style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Depot → Depot</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-head">
+              <span class="metric-label">EXECUTION LATENCY</span>
+              <span id="kpi-graph-scale" class="pill pill-muted">0V · 0E</span>
+            </div>
+            <div class="metric-val-row">
+              <span id="kpi-total-ms" class="metric-val tabular mono">0.00 ms</span>
+              <span id="kpi-comparisons" class="metric-meta mono">0 cmp</span>
+            </div>
+            <div class="metric-meta">Live backend solver</div>
+          </div>
+        </section>
+
+        <!-- VIEW 1: LIVE DISPATCH -->
+        <section id="tab-dispatch" class="view-panel active">
+          <div class="studio-split">
+            <!-- Left: Network Map & Telemetry -->
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">City Road Network &amp; Route Simulator</h2>
+                  <p class="surface-desc">Drag hubs to arrange layout · Click any road edge to adjust travel time</p>
+                </div>
+                <label class="switch-label">
+                  <input type="checkbox" id="toggle-twoopt" />
+                  <span>2-Opt Refinement</span>
+                </label>
+              </div>
+
+              <div class="map-toolbar">
+                <div class="btn-group">
+                  <button id="btn-play-route" class="btn btn-emerald btn-sm">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Play Route
+                  </button>
+                  <button id="btn-reset-anim" class="btn btn-sm">Reset</button>
+                  <button id="btn-traffic-surge" class="btn btn-sm" title="Simulate +50% congestion on a road">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Traffic Surge
+                  </button>
+                </div>
+
+                <div class="btn-group">
+                  <button id="btn-add-node" class="btn btn-sm">+ Node</button>
+                  <button id="btn-add-edge" class="btn btn-sm">+ Road</button>
+                  <button id="btn-relayout" class="btn btn-sm">Fit View</button>
+                  <button id="btn-zoom-in" class="btn btn-icon-sm btn" title="Zoom In">+</button>
+                  <button id="btn-zoom-out" class="btn btn-icon-sm btn" title="Zoom Out">−</button>
+                </div>
+              </div>
+
+              <div id="edge-editor-bar" class="edge-inspector-bar hidden">
+                <div class="btn-group">
+                  <strong id="edge-editor-label" class="mono">Edge</strong>
+                  <span style="font-size:12px;color:var(--text-secondary)">Time (mins):</span>
+                  <input id="edge-weight-input" type="number" min="0" step="0.5" class="input mono"
+                    style="width:82px;height:29px" />
+                  <button id="btn-save-edge" class="btn btn-primary btn-sm">Update</button>
+                  <button id="btn-delete-edge" class="btn btn-sm" style="color:var(--rose)">Remove</button>
+                </div>
+                <button id="btn-close-edge-bar" class="btn btn-ghost btn-sm">Dismiss</button>
+              </div>
+
+              <div class="map-viewport">
+                <svg id="network-svg" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <filter id="route-glow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5"
+                      orient="auto-start-reverse">
+                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"></path>
+                    </marker>
+                  </defs>
+                  <g id="svg-viewport">
+                    <g id="svg-edges"></g>
+                    <g id="svg-route-edges"></g>
+                    <g id="svg-nodes"></g>
+                    <g id="svg-van" style="display:none">
+                      <circle r="15" fill="var(--emerald)" stroke="#fff" stroke-width="2.5"></circle>
+                      <path d="M-6 -3h8v6h-8z M2 -1h3l2 2v2h-5z" fill="#fff"></path>
+                      <circle cx="-3.5" cy="4.5" r="1.6" fill="#090d16"></circle>
+                      <circle cx="3.5" cy="4.5" r="1.6" fill="#090d16"></circle>
+                    </g>
+                  </g>
+                </svg>
+
+                <div class="map-hud-card" id="node-hud">
+                  <div class="map-hud-title" id="hud-node-title">Network Inspector</div>
+                  <div class="map-hud-sub" id="hud-node-detail">Hover any hub for Dijkstra distance &amp; parcel load
+                  </div>
+                </div>
+
+                <div class="map-legend">
+                  <span><span class="legend-dot" style="background:var(--indigo)"></span>Depot</span>
+                  <span><span class="legend-dot" style="background:var(--emerald)"></span>Selected Stop</span>
+                  <span><span class="legend-dot" style="background:#94a3b8"></span>Idle Hub</span>
+                  <span><span class="legend-dot"
+                      style="background:var(--accent);border-radius:2px;width:14px;height:3px;vertical-align:middle"></span>Active
+                    Tour</span>
+                </div>
+              </div>
+
+              <div class="telemetry-footer">
+                <div id="route-pills" class="route-breadcrumb"></div>
+                <div id="anim-telemetry" class="mono" style="font-size:12px;color:var(--text-secondary)">
+                  Standby at Depot
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Capacity & Manifest -->
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Payload &amp; Parcel Manifest</h2>
+                  <p class="surface-desc">Adjust capacity to re-run 0/1 Knapsack selection live</p>
+                </div>
+                <div class="btn-group">
+                  <button id="btn-random-parcel" class="btn btn-sm">+ Random</button>
+                  <button id="btn-open-parcel-modal" class="btn btn-primary btn-sm">+ Add Parcel</button>
+                </div>
+              </div>
+
+              <div class="surface-body" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="payload-panel">
+                  <div class="payload-top">
+                    <div>
+                      <div style="font-weight:700;font-size:13px">Vehicle Weight Limit (W)</div>
+                      <div style="font-size:11.5px;color:var(--text-tertiary)">Dynamic DP constraint</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <input id="capacity-input" type="number" min="1" max="200" value="15" class="input mono"
+                        style="width:70px;text-align:right;font-weight:700" />
+                      <span class="mono" style="font-weight:600;color:var(--text-tertiary)">kg</span>
+                    </div>
+                  </div>
+                  <input id="capacity-slider" type="range" min="1" max="80" value="15" class="range-slider" />
+                  <div class="preset-chips">
+                    <span style="font-size:11px;font-weight:600;color:var(--text-tertiary)">Presets:</span>
+                    <button class="chip" data-cap="8">8 kg</button>
+                    <button class="chip" data-cap="15">15 kg</button>
+                    <button class="chip" data-cap="25">25 kg</button>
+                    <button class="chip" data-cap="40">40 kg</button>
+                    <button class="chip" data-cap="60">60 kg</button>
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <div class="segmented" id="manifest-filter-group">
+                    <button class="seg-btn active" data-filter="all">All</button>
+                    <button class="seg-btn" data-filter="selected">Loaded</button>
+                    <button class="seg-btn" data-filter="rejected">Skipped</button>
+                  </div>
+                  <input id="parcel-search" type="search" class="input" placeholder="Search ID or hub..."
+                    style="width:170px;height:30px;font-size:12px" />
+                </div>
+
+                <div id="parcel-list" class="manifest-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ALGORITHM STUDIO -->
+        <section id="tab-inspector" class="view-panel">
+          <div class="pipeline-cards">
+            <div class="stage-card">
+              <div class="metric-head">
+                <span class="pill pill-accent">PHASE 2A · DIVIDE &amp; CONQUER</span>
+                <span id="insp-time-sort" class="mono" style="font-size:12px;font-weight:700">0.00 ms</span>
+              </div>
+              <div style="font-weight:700;font-size:14px">Merge Sort Prioritization</div>
+              <div class="metric-meta mono">Time: O(n log n) · Space: O(n)</div>
+              <div id="mergesort-stats" class="metric-meta">0 comparisons</div>
+            </div>
+
+            <div class="stage-card">
+              <div class="metric-head">
+                <span class="pill pill-emerald">PHASE 2B · DYNAMIC PROGRAMMING</span>
+                <span id="insp-time-dp" class="mono" style="font-size:12px;font-weight:700">0.00 ms</span>
+              </div>
+              <div style="font-weight:700;font-size:14px">0/1 Knapsack Optimal Packing</div>
+              <div class="metric-meta mono">Time: O(n × W) · Space: O(n × W)</div>
+              <div id="dp-stats" class="metric-meta">0 / 0 kg utilized</div>
+            </div>
+
+            <div class="stage-card">
+              <div class="metric-head">
+                <span class="pill pill-amber">PHASE 3 · GRAPH &amp; TOUR</span>
+                <span id="insp-time-route" class="mono" style="font-size:12px;font-weight:700">0.00 ms</span>
+              </div>
+              <div style="font-weight:700;font-size:14px">Dijkstra + Nearest-Neighbor TSP</div>
+              <div class="metric-meta mono">Time: O((V + E) log V) + O(k²)</div>
+              <div id="route-stats" class="metric-meta">0 mins total tour</div>
+            </div>
+          </div>
+
+          <div class="inspector-two-col">
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Merge Sort Priority Queue</h2>
+                  <p class="surface-desc">Comparator key: (-priority, deadline_hr, parcel_id)</p>
+                </div>
+              </div>
+              <div class="surface-body">
+                <div class="table-scroll">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>Rank</th>
+                        <th>Shift</th>
+                        <th>Parcel</th>
+                        <th>Hub</th>
+                        <th>Prio</th>
+                        <th>Due</th>
+                        <th>Wt / Val</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="mergesort-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Dijkstra Shortest-Path Legs &amp; 2-Opt</h2>
+                  <p class="surface-desc">Actual road hops reconstructed via Dijkstra parent pointers</p>
+                </div>
+                <span id="twoopt-comparison-badge" class="pill pill-emerald mono">Equal</span>
+              </div>
+              <div class="surface-body" style="display:flex;flex-direction:column;gap:12px;">
+                <div id="twoopt-summary-box" class="payload-panel"></div>
+                <div class="table-scroll" style="max-height:290px">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Leg</th>
+                        <th>Road Path</th>
+                        <th>Cost</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="legs-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">0/1 Knapsack DP Table &amp; Optimal Backtracking</h2>
+                <p class="surface-desc">Hover any cell dp[i][w] to inspect the optimal substructure recurrence</p>
+              </div>
+              <div class="btn-group">
+                <span class="pill pill-emerald">Taken (dp[i][w] ≠ dp[i-1][w])</span>
+                <span class="pill pill-amber">Skipped in Backtrack</span>
+              </div>
+            </div>
+            <div class="surface-body">
+              <div id="dp-recurrence-bar" class="recurrence-callout mono">
+                Hover over any cell in the DP table to inspect dp[i][w] = max(dp[i-1][w], dp[i-1][w - wt] + val)
+              </div>
+              <div id="dp-matrix-container" class="dp-scroll"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: BENCHMARK LAB -->
+        <section id="tab-benchmark" class="view-panel">
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">Empirical Complexity &amp; Scaling Benchmark</h2>
+                <p class="surface-desc">Live server-side execution across synthetic multi-hub courier networks</p>
+              </div>
+              <div class="btn-group">
+                <select id="bench-preset" class="select-field" style="width:auto">
+                  <option value="10,25,50,100,200,350,500">Standard (10 → 500 parcels)</option>
+                  <option value="10,30,60,120,180,250,320">Medium (10 → 320 parcels)</option>
+                  <option value="25,75,150,300,500,750">Stress (25 → 750 parcels)</option>
+                </select>
+                <div
+                  style="display:flex;align-items:center;gap:5px;background:var(--bg-muted);padding:0 10px;border-radius:8px;border:1px solid var(--border);height:34px;">
+                  <span style="font-size:11px;font-weight:700;color:var(--text-tertiary)">W</span>
+                  <input id="bench-cap" type="number" min="5" max="150" value="35" class="mono"
+                    style="width:46px;border:none;background:transparent;outline:none;font-weight:700" />
+                </div>
+                <button id="btn-run-benchmark" class="btn btn-primary">Run Benchmark</button>
+              </div>
+            </div>
+            <div class="surface-body" style="display:flex;flex-direction:column;gap:16px;">
+              <div class="chart-box">
+                <svg id="benchmark-svg" width="100%" height="100%" viewBox="0 0 960 320"
+                  preserveAspectRatio="none"></svg>
+                <div id="chart-popover" class="chart-popover mono"></div>
+              </div>
+
+              <div class="table-scroll">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>N Parcels</th>
+                      <th>Graph Scale</th>
+                      <th>Selected</th>
+                      <th>Max Value</th>
+                      <th>Merge Sort (ms)</th>
+                      <th>Knapsack DP (ms)</th>
+                      <th>Dijkstra + TSP (ms)</th>
+                      <th>Total (ms)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchmark-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: HISTORY & JSON -->
+        <section id="tab-history" class="view-panel">
+          <div class="inspector-two-col">
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Logged Dispatch Runs</h2>
+                  <p class="surface-desc">Persisted in outputs/dispatch_history.json</p>
+                </div>
+                <button id="btn-clear-history" class="btn btn-sm" style="color:var(--rose)">Clear All</button>
+              </div>
+              <div class="surface-body">
+                <div id="history-list" class="manifest-list" style="max-height:430px"></div>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Scenario JSON Editor</h2>
+                  <p class="surface-desc">Edit nodes, road weights, or parcels directly</p>
+                </div>
+                <div class="btn-group">
+                  <button id="btn-apply-json" class="btn btn-primary btn-sm">Apply &amp; Optimize</button>
+                  <button id="btn-download-json" class="btn btn-sm">Export JSON</button>
+                </div>
+              </div>
+              <div class="surface-body">
+                <textarea id="json-editor" class="json-textarea" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Parcel -->
+  <div id="modal-parcel" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="surface-head">
+        <h3 id="parcel-form-title" class="surface-title">Add New Parcel</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-parcel">Close</button>
+      </div>
+      <form id="parcel-form" class="surface-body form-stack">
+        <div class="form-2col">
+          <div class="field-group">
+            <label for="p-id">Parcel ID</label>
+            <input id="p-id" class="input mono" required placeholder="P109" />
+          </div>
+          <div class="field-group">
+            <label for="p-dest">Destination Hub</label>
+            <select id="p-dest" class="input" required></select>
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field-group">
+            <label for="p-prio">Priority (1–10)</label>
+            <input id="p-prio" type="number" min="1" max="10" value="8" class="input mono" required />
+          </div>
+          <div class="field-group">
+            <label for="p-deadline">Deadline (hours)</label>
+            <input id="p-deadline" type="number" min="0.5" max="72" step="0.5" value="2.5" class="input mono"
+              required />
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field-group">
+            <label for="p-weight">Weight (kg)</label>
+            <input id="p-weight" type="number" min="1" max="100" value="4" class="input mono" required />
+          </div>
+          <div class="field-group">
+            <label for="p-value">Delivery Value (pts)</label>
+            <input id="p-value" type="number" min="1" max="1000" value="110" class="input mono" required />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn btn-sm" data-close-modal="modal-parcel">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save &amp; Recompute</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Node -->
+  <div id="modal-node" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="surface-head">
+        <h3 class="surface-title">Add Network Node</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-node">Close</button>
+      </div>
+      <form id="form-add-node" class="surface-body form-stack">
+        <div class="field-group">
+          <label for="new-node-name">Node Identifier</label>
+          <input id="new-node-name" class="input" placeholder="e.g. Sector_F" required />
+        </div>
+        <div class="form-2col">
+          <div class="field-group">
+            <label for="new-node-connect">Connect To</label>
+            <select id="new-node-connect" class="input" required></select>
+          </div>
+          <div class="field-group">
+            <label for="new-node-weight">Travel Time (mins)</label>
+            <input id="new-node-weight" type="number" min="1" step="0.5" value="5" class="input mono" required />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn btn-sm" data-close-modal="modal-node">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Node</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Road -->
+  <div id="modal-edge" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="surface-head">
+        <h3 class="surface-title">Connect Road Link</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-edge">Close</button>
+      </div>
+      <form id="form-add-edge" class="surface-body form-stack">
+        <div class="form-2col">
+          <div class="field-group">
+            <label for="edge-from">Origin Hub</label>
+            <select id="edge-from" class="input" required></select>
+          </div>
+          <div class="field-group">
+            <label for="edge-to">Target Hub</label>
+            <select id="edge-to" class="input" required></select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="edge-dist">Road Travel Time (mins)</label>
+          <input id="edge-dist" type="number" min="0.5" step="0.5" value="4" class="input mono" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn btn-sm" data-close-modal="modal-edge">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Road Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Save Scenario -->
+  <div id="modal-save" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="surface-head">
+        <h3 class="surface-title">Save Custom Scenario</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-save">Close</button>
+      </div>
+      <form id="form-save-scenario" class="surface-body form-stack">
+        <div class="field-group">
+          <label for="save-id">Scenario ID (alphanumeric / underscores)</label>
+          <input id="save-id" class="input mono" placeholder="metro_rush_hour" required />
+        </div>
+        <div class="field-group">
+          <label for="save-desc">Scenario Description</label>
+          <input id="save-desc" class="input" placeholder="Peak-hour metro dispatch with express parcels" required />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn btn-sm" data-close-modal="modal-save">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save to datasets/</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-stack"></div>
+
+  <script src="/graph.js"></script>
+  <script src="/charts.js"></script>
+  <script src="/app.js"></script>
+</body>
+
+</html>

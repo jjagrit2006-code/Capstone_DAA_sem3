@@ -1,0 +1,2226 @@
+[
+  {
+    "id": "run_1796100740365",
+    "timestamp": "2026-12-01T04:52:20.365Z",
+    "scenario_name": "Large metro courier network (51 nodes, 120 parcels)",
+    "dataset_id": "large_dataset",
+    "depot": "Depot",
+    "capacity_kg": 40,
+    "parcel_count": 120,
+    "selected_count": 23,
+    "selected_ids": [
+      "PKT_1108",
+      "PKT_1115",
+      "PKT_1107",
+      "PKT_1013",
+      "PKT_1021",
+      "PKT_1119",
+      "PKT_1017",
+      "PKT_1077",
+      "PKT_1057",
+      "PKT_1063",
+      "PKT_1085",
+      "PKT_1058",
+      "PKT_1033",
+      "PKT_1056",
+      "PKT_1104",
+      "PKT_1113",
+      "PKT_1061",
+      "PKT_1025",
+      "PKT_1011",
+      "PKT_1094",
+      "PKT_1074",
+      "PKT_1092",
+      "PKT_1032"
+    ],
+    "total_weight_kg": 40,
+    "max_dp_value": 3927,
+    "route_nodes": [
+      "Depot",
+      "Hub_5",
+      "Hub_9",
+      "Hub_9",
+      "Hub_7",
+      "Hub_8",
+      "Hub_8",
+      "Hub_12",
+      "Hub_12",
+      "Hub_16",
+      "Hub_20",
+      "Hub_18",
+      "Hub_14",
+      "Hub_14",
+      "Hub_14",
+      "Hub_22",
+      "Hub_25",
+      "Hub_26",
+      "Hub_28",
+      "Hub_34",
+      "Hub_36",
+      "Hub_45",
+      "Hub_43",
+      "Hub_33",
+      "Depot"
+    ],
+    "total_route_cost": 271,
+    "two_opt_cost": 233,
+    "timings_ms": {
+      "merge_sort_ms": 0.0804,
+      "knapsack_dp_ms": 0.33,
+      "routing_ms": 5.8253,
+      "total_ms": 6.2357
+    },
+    "snapshot": {
+      "description": "Large metro courier network (51 nodes, 120 parcels)",
+      "depot": "Depot",
+      "capacity_kg": 40,
+      "nodes": [
+        "Depot",
+        "Hub_1",
+        "Hub_2",
+        "Hub_3",
+        "Hub_4",
+        "Hub_5",
+        "Hub_6",
+        "Hub_7",
+        "Hub_8",
+        "Hub_9",
+        "Hub_10",
+        "Hub_11",
+        "Hub_12",
+        "Hub_13",
+        "Hub_14",
+        "Hub_15",
+        "Hub_16",
+        "Hub_17",
+        "Hub_18",
+        "Hub_19",
+        "Hub_20",
+        "Hub_21",
+        "Hub_22",
+        "Hub_23",
+        "Hub_24",
+        "Hub_25",
+        "Hub_26",
+        "Hub_27",
+        "Hub_28",
+        "Hub_29",
+        "Hub_30",
+        "Hub_31",
+        "Hub_32",
+        "Hub_33",
+        "Hub_34",
+        "Hub_35",
+        "Hub_36",
+        "Hub_37",
+        "Hub_38",
+        "Hub_39",
+        "Hub_40",
+        "Hub_41",
+        "Hub_42",
+        "Hub_43",
+        "Hub_44",
+        "Hub_45",
+        "Hub_46",
+        "Hub_47",
+        "Hub_48",
+        "Hub_49",
+        "Hub_50"
+      ],
+      "edges": [
+        [
+          "Depot",
+          "Hub_1",
+          22
+        ],
+        [
+          "Depot",
+          "Hub_2",
+          5
+        ],
+        [
+          "Depot",
+          "Hub_3",
+          2
+        ],
+        [
+          "Depot",
+          "Hub_4",
+          25
+        ],
+        [
+          "Hub_1",
+          "Hub_2",
+          10
+        ],
+        [
+          "Hub_1",
+          "Hub_3",
+          9
+        ],
+        [
+          "Hub_1",
+          "Hub_4",
+          9
+        ],
+        [
+          "Hub_1",
+          "Hub_5",
+          6
+        ],
+        [
+          "Hub_2",
+          "Hub_3",
+          25
+        ],
+        [
+          "Hub_2",
+          "Hub_4",
+          5
+        ],
+        [
+          "Hub_2",
+          "Hub_5",
+          23
+        ],
+        [
+          "Hub_2",
+          "Hub_6",
+          25
+        ],
+        [
+          "Hub_3",
+          "Hub_4",
+          19
+        ],
+        [
+          "Hub_3",
+          "Hub_5",
+          4
+        ],
+        [
+          "Hub_3",
+          "Hub_6",
+          20
+        ],
+        [
+          "Hub_3",
+          "Hub_7",
+          15
+        ],
+        [
+          "Hub_4",
+          "Hub_5",
+          3
+        ],
+        [
+          "Hub_4",
+          "Hub_6",
+          2
+        ],
+        [
+          "Hub_4",
+          "Hub_7",
+          4
+        ],
+        [
+          "Hub_4",
+          "Hub_8",
+          8
+        ],
+        [
+          "Hub_5",
+          "Hub_6",
+          9
+        ],
+        [
+          "Hub_5",
+          "Hub_7",
+          18
+        ],
+        [
+          "Hub_5",
+          "Hub_8",
+          21
+        ],
+        [
+          "Hub_5",
+          "Hub_9",
+          2
+        ],
+        [
+          "Hub_6",
+          "Hub_7",
+          19
+        ],
+        [
+          "Hub_6",
+          "Hub_8",
+          8
+        ],
+        [
+          "Hub_6",
+          "Hub_9",
+          24
+        ],
+        [
+          "Hub_6",
+          "Hub_10",
+          22
+        ],
+        [
+          "Hub_7",
+          "Hub_8",
+          24
+        ],
+        [
+          "Hub_7",
+          "Hub_9",
+          19
+        ],
+        [
+          "Hub_7",
+          "Hub_10",
+          15
+        ],
+        [
+          "Hub_7",
+          "Hub_11",
+          9
+        ],
+        [
+          "Hub_8",
+          "Hub_9",
+          16
+        ],
+        [
+          "Hub_8",
+          "Hub_10",
+          20
+        ],
+        [
+          "Hub_8",
+          "Hub_11",
+          10
+        ],
+        [
+          "Hub_8",
+          "Hub_12",
+          2
+        ],
+        [
+          "Hub_9",
+          "Hub_10",
+          7
+        ],
+        [
+          "Hub_9",
+          "Hub_11",
+          24
+        ],
+        [
+          "Hub_9",
+          "Hub_12",
+          15
+        ],
+        [
+          "Hub_9",
+          "Hub_13",
+          12
+        ],
+        [
+          "Hub_10",
+          "Hub_11",
+          10
+        ],
+        [
+          "Hub_10",
+          "Hub_12",
+          6
+        ],
+        [
+          "Hub_10",
+          "Hub_13",
+          8
+        ],
+        [
+          "Hub_10",
+          "Hub_14",
+          12
+        ],
+        [
+          "Hub_11",
+          "Hub_12",
+          5
+        ],
+        [
+          "Hub_11",
+          "Hub_13",
+          4
+        ],
+        [
+          "Hub_11",
+          "Hub_14",
+          14
+        ],
+        [
+          "Hub_11",
+          "Hub_15",
+          5
+        ],
+        [
+          "Hub_12",
+          "Hub_13",
+          13
+        ],
+        [
+          "Hub_12",
+          "Hub_14",
+          13
+        ],
+        [
+          "Hub_12",
+          "Hub_15",
+          21
+        ],
+        [
+          "Hub_12",
+          "Hub_16",
+          10
+        ],
+        [
+          "Hub_13",
+          "Hub_14",
+          3
+        ],
+        [
+          "Hub_13",
+          "Hub_15",
+          25
+        ],
+        [
+          "Hub_13",
+          "Hub_16",
+          16
+        ],
+        [
+          "Hub_13",
+          "Hub_17",
+          19
+        ],
+        [
+          "Hub_14",
+          "Hub_15",
+          5
+        ],
+        [
+          "Hub_14",
+          "Hub_16",
+          14
+        ],
+        [
+          "Hub_14",
+          "Hub_17",
+          4
+        ],
+        [
+          "Hub_14",
+          "Hub_18",
+          19
+        ],
+        [
+          "Hub_15",
+          "Hub_16",
+          11
+        ],
+        [
+          "Hub_15",
+          "Hub_17",
+          22
+        ],
+        [
+          "Hub_15",
+          "Hub_18",
+          21
+        ],
+        [
+          "Hub_15",
+          "Hub_19",
+          13
+        ],
+        [
+          "Hub_16",
+          "Hub_17",
+          20
+        ],
+        [
+          "Hub_16",
+          "Hub_18",
+          8
+        ],
+        [
+          "Hub_16",
+          "Hub_19",
+          24
+        ],
+        [
+          "Hub_16",
+          "Hub_20",
+          4
+        ],
+        [
+          "Hub_17",
+          "Hub_18",
+          3
+        ],
+        [
+          "Hub_17",
+          "Hub_19",
+          23
+        ],
+        [
+          "Hub_17",
+          "Hub_20",
+          9
+        ],
+        [
+          "Hub_17",
+          "Hub_21",
+          11
+        ],
+        [
+          "Hub_18",
+          "Hub_19",
+          4
+        ],
+        [
+          "Hub_18",
+          "Hub_20",
+          9
+        ],
+        [
+          "Hub_18",
+          "Hub_21",
+          5
+        ],
+        [
+          "Hub_18",
+          "Hub_22",
+          14
+        ],
+        [
+          "Hub_19",
+          "Hub_20",
+          10
+        ],
+        [
+          "Hub_19",
+          "Hub_21",
+          16
+        ],
+        [
+          "Hub_19",
+          "Hub_22",
+          22
+        ],
+        [
+          "Hub_19",
+          "Hub_23",
+          13
+        ],
+        [
+          "Hub_20",
+          "Hub_21",
+          7
+        ],
+        [
+          "Hub_20",
+          "Hub_22",
+          13
+        ],
+        [
+          "Hub_20",
+          "Hub_23",
+          13
+        ],
+        [
+          "Hub_20",
+          "Hub_24",
+          8
+        ],
+        [
+          "Hub_21",
+          "Hub_22",
+          23
+        ],
+        [
+          "Hub_21",
+          "Hub_23",
+          10
+        ],
+        [
+          "Hub_21",
+          "Hub_24",
+          24
+        ],
+        [
+          "Hub_21",
+          "Hub_25",
+          23
+        ],
+        [
+          "Hub_22",
+          "Hub_23",
+          22
+        ],
+        [
+          "Hub_22",
+          "Hub_24",
+          4
+        ],
+        [
+          "Hub_22",
+          "Hub_25",
+          21
+        ],
+        [
+          "Hub_22",
+          "Hub_26",
+          22
+        ],
+        [
+          "Hub_23",
+          "Hub_24",
+          7
+        ],
+        [
+          "Hub_23",
+          "Hub_25",
+          19
+        ],
+        [
+          "Hub_23",
+          "Hub_26",
+          25
+        ],
+        [
+          "Hub_23",
+          "Hub_27",
+          9
+        ],
+        [
+          "Hub_24",
+          "Hub_25",
+          7
+        ],
+        [
+          "Hub_24",
+          "Hub_26",
+          16
+        ],
+        [
+          "Hub_24",
+          "Hub_27",
+          14
+        ],
+        [
+          "Hub_24",
+          "Hub_28",
+          10
+        ],
+        [
+          "Hub_25",
+          "Hub_26",
+          22
+        ],
+        [
+          "Hub_25",
+          "Hub_27",
+          24
+        ],
+        [
+          "Hub_25",
+          "Hub_28",
+          19
+        ],
+        [
+          "Hub_25",
+          "Hub_29",
+          9
+        ],
+        [
+          "Hub_26",
+          "Hub_27",
+          23
+        ],
+        [
+          "Hub_26",
+          "Hub_28",
+          12
+        ],
+        [
+          "Hub_26",
+          "Hub_29",
+          3
+        ],
+        [
+          "Hub_26",
+          "Hub_30",
+          9
+        ],
+        [
+          "Hub_27",
+          "Hub_28",
+          3
+        ],
+        [
+          "Hub_27",
+          "Hub_29",
+          12
+        ],
+        [
+          "Hub_27",
+          "Hub_30",
+          14
+        ],
+        [
+          "Hub_27",
+          "Hub_31",
+          10
+        ],
+        [
+          "Hub_28",
+          "Hub_29",
+          4
+        ],
+        [
+          "Hub_28",
+          "Hub_30",
+          8
+        ],
+        [
+          "Hub_28",
+          "Hub_31",
+          20
+        ],
+        [
+          "Hub_28",
+          "Hub_32",
+          24
+        ],
+        [
+          "Hub_29",
+          "Hub_30",
+          12
+        ],
+        [
+          "Hub_29",
+          "Hub_31",
+          8
+        ],
+        [
+          "Hub_29",
+          "Hub_32",
+          22
+        ],
+        [
+          "Hub_29",
+          "Hub_33",
+          17
+        ],
+        [
+          "Hub_30",
+          "Hub_31",
+          14
+        ],
+        [
+          "Hub_30",
+          "Hub_32",
+          22
+        ],
+        [
+          "Hub_30",
+          "Hub_33",
+          16
+        ],
+        [
+          "Hub_30",
+          "Hub_34",
+          6
+        ],
+        [
+          "Hub_31",
+          "Hub_32",
+          10
+        ],
+        [
+          "Hub_31",
+          "Hub_33",
+          6
+        ],
+        [
+          "Hub_31",
+          "Hub_34",
+          9
+        ],
+        [
+          "Hub_31",
+          "Hub_35",
+          25
+        ],
+        [
+          "Hub_32",
+          "Hub_33",
+          19
+        ],
+        [
+          "Hub_32",
+          "Hub_34",
+          19
+        ],
+        [
+          "Hub_32",
+          "Hub_35",
+          10
+        ],
+        [
+          "Hub_32",
+          "Hub_36",
+          25
+        ],
+        [
+          "Hub_33",
+          "Hub_34",
+          20
+        ],
+        [
+          "Hub_33",
+          "Hub_35",
+          15
+        ],
+        [
+          "Hub_33",
+          "Hub_36",
+          20
+        ],
+        [
+          "Hub_33",
+          "Hub_37",
+          14
+        ],
+        [
+          "Hub_34",
+          "Hub_35",
+          13
+        ],
+        [
+          "Hub_34",
+          "Hub_36",
+          9
+        ],
+        [
+          "Hub_34",
+          "Hub_37",
+          6
+        ],
+        [
+          "Hub_34",
+          "Hub_38",
+          18
+        ],
+        [
+          "Hub_35",
+          "Hub_36",
+          17
+        ],
+        [
+          "Hub_35",
+          "Hub_37",
+          4
+        ],
+        [
+          "Hub_35",
+          "Hub_38",
+          3
+        ],
+        [
+          "Hub_35",
+          "Hub_39",
+          5
+        ],
+        [
+          "Hub_36",
+          "Hub_37",
+          6
+        ],
+        [
+          "Hub_36",
+          "Hub_38",
+          22
+        ],
+        [
+          "Hub_36",
+          "Hub_39",
+          7
+        ],
+        [
+          "Hub_36",
+          "Hub_40",
+          23
+        ],
+        [
+          "Hub_37",
+          "Hub_38",
+          15
+        ],
+        [
+          "Hub_37",
+          "Hub_39",
+          21
+        ],
+        [
+          "Hub_37",
+          "Hub_40",
+          4
+        ],
+        [
+          "Hub_37",
+          "Hub_41",
+          14
+        ],
+        [
+          "Hub_38",
+          "Hub_39",
+          14
+        ],
+        [
+          "Hub_38",
+          "Hub_40",
+          21
+        ],
+        [
+          "Hub_38",
+          "Hub_41",
+          16
+        ],
+        [
+          "Hub_38",
+          "Hub_42",
+          18
+        ],
+        [
+          "Hub_39",
+          "Hub_40",
+          10
+        ],
+        [
+          "Hub_39",
+          "Hub_41",
+          19
+        ],
+        [
+          "Hub_39",
+          "Hub_42",
+          2
+        ],
+        [
+          "Hub_39",
+          "Hub_43",
+          23
+        ],
+        [
+          "Hub_40",
+          "Hub_41",
+          25
+        ],
+        [
+          "Hub_40",
+          "Hub_42",
+          5
+        ],
+        [
+          "Hub_40",
+          "Hub_43",
+          23
+        ],
+        [
+          "Hub_40",
+          "Hub_44",
+          19
+        ],
+        [
+          "Hub_41",
+          "Hub_42",
+          10
+        ],
+        [
+          "Hub_41",
+          "Hub_43",
+          22
+        ],
+        [
+          "Hub_41",
+          "Hub_44",
+          12
+        ],
+        [
+          "Hub_41",
+          "Hub_45",
+          5
+        ],
+        [
+          "Hub_42",
+          "Hub_43",
+          11
+        ],
+        [
+          "Hub_42",
+          "Hub_44",
+          15
+        ],
+        [
+          "Hub_42",
+          "Hub_45",
+          7
+        ],
+        [
+          "Hub_42",
+          "Hub_46",
+          16
+        ],
+        [
+          "Hub_43",
+          "Hub_44",
+          2
+        ],
+        [
+          "Hub_43",
+          "Hub_45",
+          25
+        ],
+        [
+          "Hub_43",
+          "Hub_46",
+          25
+        ],
+        [
+          "Hub_43",
+          "Hub_47",
+          10
+        ],
+        [
+          "Hub_44",
+          "Hub_45",
+          18
+        ],
+        [
+          "Hub_44",
+          "Hub_46",
+          7
+        ],
+        [
+          "Hub_44",
+          "Hub_47",
+          18
+        ],
+        [
+          "Hub_44",
+          "Hub_48",
+          5
+        ],
+        [
+          "Hub_45",
+          "Hub_46",
+          22
+        ],
+        [
+          "Hub_45",
+          "Hub_47",
+          11
+        ],
+        [
+          "Hub_45",
+          "Hub_48",
+          22
+        ],
+        [
+          "Hub_45",
+          "Hub_49",
+          18
+        ],
+        [
+          "Hub_46",
+          "Hub_47",
+          21
+        ],
+        [
+          "Hub_46",
+          "Hub_48",
+          8
+        ],
+        [
+          "Hub_46",
+          "Hub_49",
+          6
+        ],
+        [
+          "Hub_46",
+          "Hub_50",
+          13
+        ],
+        [
+          "Hub_47",
+          "Hub_48",
+          7
+        ],
+        [
+          "Hub_47",
+          "Hub_49",
+          19
+        ],
+        [
+          "Hub_47",
+          "Hub_50",
+          18
+        ],
+        [
+          "Hub_48",
+          "Hub_49",
+          2
+        ],
+        [
+          "Hub_48",
+          "Hub_50",
+          21
+        ],
+        [
+          "Hub_49",
+          "Hub_50",
+          12
+        ]
+      ],
+      "parcels": [
+        {
+          "parcel_id": "PKT_1000",
+          "priority": 8,
+          "deadline_hr": 1.2,
+          "weight_kg": 6,
+          "value": 242,
+          "destination": "Hub_1"
+        },
+        {
+          "parcel_id": "PKT_1001",
+          "priority": 5,
+          "deadline_hr": 3.6,
+          "weight_kg": 4,
+          "value": 175,
+          "destination": "Hub_2"
+        },
+        {
+          "parcel_id": "PKT_1002",
+          "priority": 2,
+          "deadline_hr": 1.9,
+          "weight_kg": 8,
+          "value": 238,
+          "destination": "Hub_3"
+        },
+        {
+          "parcel_id": "PKT_1003",
+          "priority": 2,
+          "deadline_hr": 11.8,
+          "weight_kg": 9,
+          "value": 226,
+          "destination": "Hub_4"
+        },
+        {
+          "parcel_id": "PKT_1004",
+          "priority": 3,
+          "deadline_hr": 2.4,
+          "weight_kg": 8,
+          "value": 170,
+          "destination": "Hub_5"
+        },
+        {
+          "parcel_id": "PKT_1005",
+          "priority": 3,
+          "deadline_hr": 3.9,
+          "weight_kg": 10,
+          "value": 138,
+          "destination": "Hub_6"
+        },
+        {
+          "parcel_id": "PKT_1006",
+          "priority": 4,
+          "deadline_hr": 11.2,
+          "weight_kg": 4,
+          "value": 212,
+          "destination": "Hub_7"
+        },
+        {
+          "parcel_id": "PKT_1007",
+          "priority": 5,
+          "deadline_hr": 5.4,
+          "weight_kg": 6,
+          "value": 142,
+          "destination": "Hub_8"
+        },
+        {
+          "parcel_id": "PKT_1008",
+          "priority": 9,
+          "deadline_hr": 6,
+          "weight_kg": 4,
+          "value": 87,
+          "destination": "Hub_9"
+        },
+        {
+          "parcel_id": "PKT_1009",
+          "priority": 2,
+          "deadline_hr": 4.7,
+          "weight_kg": 10,
+          "value": 171,
+          "destination": "Hub_10"
+        },
+        {
+          "parcel_id": "PKT_1010",
+          "priority": 4,
+          "deadline_hr": 7.5,
+          "weight_kg": 1,
+          "value": 48,
+          "destination": "Hub_11"
+        },
+        {
+          "parcel_id": "PKT_1011",
+          "priority": 1,
+          "deadline_hr": 3.5,
+          "weight_kg": 1,
+          "value": 250,
+          "destination": "Hub_12"
+        },
+        {
+          "parcel_id": "PKT_1012",
+          "priority": 6,
+          "deadline_hr": 1.8,
+          "weight_kg": 4,
+          "value": 101,
+          "destination": "Hub_13"
+        },
+        {
+          "parcel_id": "PKT_1013",
+          "priority": 8,
+          "deadline_hr": 3.4,
+          "weight_kg": 3,
+          "value": 215,
+          "destination": "Hub_14"
+        },
+        {
+          "parcel_id": "PKT_1014",
+          "priority": 10,
+          "deadline_hr": 7.3,
+          "weight_kg": 4,
+          "value": 230,
+          "destination": "Hub_15"
+        },
+        {
+          "parcel_id": "PKT_1015",
+          "priority": 8,
+          "deadline_hr": 9.9,
+          "weight_kg": 4,
+          "value": 54,
+          "destination": "Hub_16"
+        },
+        {
+          "parcel_id": "PKT_1016",
+          "priority": 2,
+          "deadline_hr": 8.2,
+          "weight_kg": 6,
+          "value": 138,
+          "destination": "Hub_17"
+        },
+        {
+          "parcel_id": "PKT_1017",
+          "priority": 7,
+          "deadline_hr": 6.1,
+          "weight_kg": 1,
+          "value": 202,
+          "destination": "Hub_18"
+        },
+        {
+          "parcel_id": "PKT_1018",
+          "priority": 2,
+          "deadline_hr": 1.7,
+          "weight_kg": 6,
+          "value": 234,
+          "destination": "Hub_19"
+        },
+        {
+          "parcel_id": "PKT_1019",
+          "priority": 2,
+          "deadline_hr": 3.7,
+          "weight_kg": 4,
+          "value": 167,
+          "destination": "Hub_20"
+        },
+        {
+          "parcel_id": "PKT_1020",
+          "priority": 8,
+          "deadline_hr": 2.5,
+          "weight_kg": 3,
+          "value": 101,
+          "destination": "Hub_21"
+        },
+        {
+          "parcel_id": "PKT_1021",
+          "priority": 8,
+          "deadline_hr": 3.7,
+          "weight_kg": 2,
+          "value": 143,
+          "destination": "Hub_22"
+        },
+        {
+          "parcel_id": "PKT_1022",
+          "priority": 9,
+          "deadline_hr": 2.1,
+          "weight_kg": 9,
+          "value": 244,
+          "destination": "Hub_23"
+        },
+        {
+          "parcel_id": "PKT_1023",
+          "priority": 1,
+          "deadline_hr": 11.7,
+          "weight_kg": 4,
+          "value": 72,
+          "destination": "Hub_24"
+        },
+        {
+          "parcel_id": "PKT_1024",
+          "priority": 7,
+          "deadline_hr": 6.3,
+          "weight_kg": 4,
+          "value": 132,
+          "destination": "Hub_25"
+        },
+        {
+          "parcel_id": "PKT_1025",
+          "priority": 1,
+          "deadline_hr": 2.8,
+          "weight_kg": 1,
+          "value": 129,
+          "destination": "Hub_26"
+        },
+        {
+          "parcel_id": "PKT_1026",
+          "priority": 5,
+          "deadline_hr": 11.2,
+          "weight_kg": 8,
+          "value": 103,
+          "destination": "Hub_27"
+        },
+        {
+          "parcel_id": "PKT_1027",
+          "priority": 7,
+          "deadline_hr": 8.7,
+          "weight_kg": 9,
+          "value": 199,
+          "destination": "Hub_28"
+        },
+        {
+          "parcel_id": "PKT_1028",
+          "priority": 8,
+          "deadline_hr": 2.7,
+          "weight_kg": 5,
+          "value": 85,
+          "destination": "Hub_29"
+        },
+        {
+          "parcel_id": "PKT_1029",
+          "priority": 1,
+          "deadline_hr": 7.4,
+          "weight_kg": 9,
+          "value": 45,
+          "destination": "Hub_30"
+        },
+        {
+          "parcel_id": "PKT_1030",
+          "priority": 6,
+          "deadline_hr": 1.6,
+          "weight_kg": 10,
+          "value": 152,
+          "destination": "Hub_31"
+        },
+        {
+          "parcel_id": "PKT_1031",
+          "priority": 9,
+          "deadline_hr": 11.1,
+          "weight_kg": 9,
+          "value": 70,
+          "destination": "Hub_32"
+        },
+        {
+          "parcel_id": "PKT_1032",
+          "priority": 1,
+          "deadline_hr": 11.6,
+          "weight_kg": 2,
+          "value": 247,
+          "destination": "Hub_33"
+        },
+        {
+          "parcel_id": "PKT_1033",
+          "priority": 3,
+          "deadline_hr": 1.8,
+          "weight_kg": 2,
+          "value": 202,
+          "destination": "Hub_34"
+        },
+        {
+          "parcel_id": "PKT_1034",
+          "priority": 4,
+          "deadline_hr": 5.4,
+          "weight_kg": 10,
+          "value": 93,
+          "destination": "Hub_35"
+        },
+        {
+          "parcel_id": "PKT_1035",
+          "priority": 10,
+          "deadline_hr": 7.5,
+          "weight_kg": 10,
+          "value": 50,
+          "destination": "Hub_36"
+        },
+        {
+          "parcel_id": "PKT_1036",
+          "priority": 7,
+          "deadline_hr": 8.2,
+          "weight_kg": 10,
+          "value": 163,
+          "destination": "Hub_37"
+        },
+        {
+          "parcel_id": "PKT_1037",
+          "priority": 6,
+          "deadline_hr": 11.3,
+          "weight_kg": 4,
+          "value": 201,
+          "destination": "Hub_38"
+        },
+        {
+          "parcel_id": "PKT_1038",
+          "priority": 6,
+          "deadline_hr": 3.6,
+          "weight_kg": 7,
+          "value": 63,
+          "destination": "Hub_39"
+        },
+        {
+          "parcel_id": "PKT_1039",
+          "priority": 5,
+          "deadline_hr": 6,
+          "weight_kg": 2,
+          "value": 32,
+          "destination": "Hub_40"
+        },
+        {
+          "parcel_id": "PKT_1040",
+          "priority": 8,
+          "deadline_hr": 7.8,
+          "weight_kg": 10,
+          "value": 55,
+          "destination": "Hub_41"
+        },
+        {
+          "parcel_id": "PKT_1041",
+          "priority": 2,
+          "deadline_hr": 6.9,
+          "weight_kg": 9,
+          "value": 97,
+          "destination": "Hub_42"
+        },
+        {
+          "parcel_id": "PKT_1042",
+          "priority": 3,
+          "deadline_hr": 11.3,
+          "weight_kg": 2,
+          "value": 92,
+          "destination": "Hub_43"
+        },
+        {
+          "parcel_id": "PKT_1043",
+          "priority": 6,
+          "deadline_hr": 4.1,
+          "weight_kg": 8,
+          "value": 243,
+          "destination": "Hub_44"
+        },
+        {
+          "parcel_id": "PKT_1044",
+          "priority": 9,
+          "deadline_hr": 8.7,
+          "weight_kg": 10,
+          "value": 236,
+          "destination": "Hub_45"
+        },
+        {
+          "parcel_id": "PKT_1045",
+          "priority": 9,
+          "deadline_hr": 1.1,
+          "weight_kg": 9,
+          "value": 106,
+          "destination": "Hub_46"
+        },
+        {
+          "parcel_id": "PKT_1046",
+          "priority": 2,
+          "deadline_hr": 11.3,
+          "weight_kg": 3,
+          "value": 97,
+          "destination": "Hub_47"
+        },
+        {
+          "parcel_id": "PKT_1047",
+          "priority": 2,
+          "deadline_hr": 10.8,
+          "weight_kg": 9,
+          "value": 69,
+          "destination": "Hub_48"
+        },
+        {
+          "parcel_id": "PKT_1048",
+          "priority": 5,
+          "deadline_hr": 4.1,
+          "weight_kg": 4,
+          "value": 213,
+          "destination": "Hub_49"
+        },
+        {
+          "parcel_id": "PKT_1049",
+          "priority": 6,
+          "deadline_hr": 3.2,
+          "weight_kg": 5,
+          "value": 159,
+          "destination": "Hub_50"
+        },
+        {
+          "parcel_id": "PKT_1050",
+          "priority": 8,
+          "deadline_hr": 3.8,
+          "weight_kg": 1,
+          "value": 53,
+          "destination": "Hub_1"
+        },
+        {
+          "parcel_id": "PKT_1051",
+          "priority": 7,
+          "deadline_hr": 10.1,
+          "weight_kg": 1,
+          "value": 30,
+          "destination": "Hub_2"
+        },
+        {
+          "parcel_id": "PKT_1052",
+          "priority": 6,
+          "deadline_hr": 9.5,
+          "weight_kg": 5,
+          "value": 71,
+          "destination": "Hub_3"
+        },
+        {
+          "parcel_id": "PKT_1053",
+          "priority": 8,
+          "deadline_hr": 7.1,
+          "weight_kg": 7,
+          "value": 173,
+          "destination": "Hub_4"
+        },
+        {
+          "parcel_id": "PKT_1054",
+          "priority": 1,
+          "deadline_hr": 2.2,
+          "weight_kg": 3,
+          "value": 169,
+          "destination": "Hub_5"
+        },
+        {
+          "parcel_id": "PKT_1055",
+          "priority": 1,
+          "deadline_hr": 10.2,
+          "weight_kg": 10,
+          "value": 171,
+          "destination": "Hub_6"
+        },
+        {
+          "parcel_id": "PKT_1056",
+          "priority": 3,
+          "deadline_hr": 5.7,
+          "weight_kg": 1,
+          "value": 108,
+          "destination": "Hub_7"
+        },
+        {
+          "parcel_id": "PKT_1057",
+          "priority": 6,
+          "deadline_hr": 10.9,
+          "weight_kg": 1,
+          "value": 121,
+          "destination": "Hub_8"
+        },
+        {
+          "parcel_id": "PKT_1058",
+          "priority": 4,
+          "deadline_hr": 8.5,
+          "weight_kg": 2,
+          "value": 120,
+          "destination": "Hub_9"
+        },
+        {
+          "parcel_id": "PKT_1059",
+          "priority": 9,
+          "deadline_hr": 10.7,
+          "weight_kg": 7,
+          "value": 188,
+          "destination": "Hub_10"
+        },
+        {
+          "parcel_id": "PKT_1060",
+          "priority": 3,
+          "deadline_hr": 11.2,
+          "weight_kg": 4,
+          "value": 71,
+          "destination": "Hub_11"
+        },
+        {
+          "parcel_id": "PKT_1061",
+          "priority": 3,
+          "deadline_hr": 10.7,
+          "weight_kg": 1,
+          "value": 75,
+          "destination": "Hub_12"
+        },
+        {
+          "parcel_id": "PKT_1062",
+          "priority": 6,
+          "deadline_hr": 9.6,
+          "weight_kg": 7,
+          "value": 235,
+          "destination": "Hub_13"
+        },
+        {
+          "parcel_id": "PKT_1063",
+          "priority": 4,
+          "deadline_hr": 3.9,
+          "weight_kg": 2,
+          "value": 127,
+          "destination": "Hub_14"
+        },
+        {
+          "parcel_id": "PKT_1064",
+          "priority": 1,
+          "deadline_hr": 10.4,
+          "weight_kg": 4,
+          "value": 81,
+          "destination": "Hub_15"
+        },
+        {
+          "parcel_id": "PKT_1065",
+          "priority": 8,
+          "deadline_hr": 4.8,
+          "weight_kg": 4,
+          "value": 87,
+          "destination": "Hub_16"
+        },
+        {
+          "parcel_id": "PKT_1066",
+          "priority": 1,
+          "deadline_hr": 8.3,
+          "weight_kg": 7,
+          "value": 114,
+          "destination": "Hub_17"
+        },
+        {
+          "parcel_id": "PKT_1067",
+          "priority": 5,
+          "deadline_hr": 10.5,
+          "weight_kg": 5,
+          "value": 119,
+          "destination": "Hub_18"
+        },
+        {
+          "parcel_id": "PKT_1068",
+          "priority": 9,
+          "deadline_hr": 5.4,
+          "weight_kg": 9,
+          "value": 114,
+          "destination": "Hub_19"
+        },
+        {
+          "parcel_id": "PKT_1069",
+          "priority": 1,
+          "deadline_hr": 2.3,
+          "weight_kg": 5,
+          "value": 75,
+          "destination": "Hub_20"
+        },
+        {
+          "parcel_id": "PKT_1070",
+          "priority": 10,
+          "deadline_hr": 11.6,
+          "weight_kg": 5,
+          "value": 39,
+          "destination": "Hub_21"
+        },
+        {
+          "parcel_id": "PKT_1071",
+          "priority": 2,
+          "deadline_hr": 7.6,
+          "weight_kg": 6,
+          "value": 216,
+          "destination": "Hub_22"
+        },
+        {
+          "parcel_id": "PKT_1072",
+          "priority": 6,
+          "deadline_hr": 5.8,
+          "weight_kg": 9,
+          "value": 59,
+          "destination": "Hub_23"
+        },
+        {
+          "parcel_id": "PKT_1073",
+          "priority": 7,
+          "deadline_hr": 10.9,
+          "weight_kg": 4,
+          "value": 95,
+          "destination": "Hub_24"
+        },
+        {
+          "parcel_id": "PKT_1074",
+          "priority": 1,
+          "deadline_hr": 8.8,
+          "weight_kg": 1,
+          "value": 163,
+          "destination": "Hub_25"
+        },
+        {
+          "parcel_id": "PKT_1075",
+          "priority": 9,
+          "deadline_hr": 8.6,
+          "weight_kg": 4,
+          "value": 123,
+          "destination": "Hub_26"
+        },
+        {
+          "parcel_id": "PKT_1076",
+          "priority": 7,
+          "deadline_hr": 1.8,
+          "weight_kg": 6,
+          "value": 189,
+          "destination": "Hub_27"
+        },
+        {
+          "parcel_id": "PKT_1077",
+          "priority": 6,
+          "deadline_hr": 8.3,
+          "weight_kg": 2,
+          "value": 214,
+          "destination": "Hub_28"
+        },
+        {
+          "parcel_id": "PKT_1078",
+          "priority": 5,
+          "deadline_hr": 6.6,
+          "weight_kg": 7,
+          "value": 113,
+          "destination": "Hub_29"
+        },
+        {
+          "parcel_id": "PKT_1079",
+          "priority": 7,
+          "deadline_hr": 8.7,
+          "weight_kg": 9,
+          "value": 62,
+          "destination": "Hub_30"
+        },
+        {
+          "parcel_id": "PKT_1080",
+          "priority": 4,
+          "deadline_hr": 5.6,
+          "weight_kg": 7,
+          "value": 203,
+          "destination": "Hub_31"
+        },
+        {
+          "parcel_id": "PKT_1081",
+          "priority": 3,
+          "deadline_hr": 7.8,
+          "weight_kg": 5,
+          "value": 133,
+          "destination": "Hub_32"
+        },
+        {
+          "parcel_id": "PKT_1082",
+          "priority": 9,
+          "deadline_hr": 10.2,
+          "weight_kg": 5,
+          "value": 103,
+          "destination": "Hub_33"
+        },
+        {
+          "parcel_id": "PKT_1083",
+          "priority": 4,
+          "deadline_hr": 5.7,
+          "weight_kg": 10,
+          "value": 185,
+          "destination": "Hub_34"
+        },
+        {
+          "parcel_id": "PKT_1084",
+          "priority": 6,
+          "deadline_hr": 6.1,
+          "weight_kg": 8,
+          "value": 202,
+          "destination": "Hub_35"
+        },
+        {
+          "parcel_id": "PKT_1085",
+          "priority": 4,
+          "deadline_hr": 6.6,
+          "weight_kg": 3,
+          "value": 198,
+          "destination": "Hub_36"
+        },
+        {
+          "parcel_id": "PKT_1086",
+          "priority": 2,
+          "deadline_hr": 4.1,
+          "weight_kg": 10,
+          "value": 115,
+          "destination": "Hub_37"
+        },
+        {
+          "parcel_id": "PKT_1087",
+          "priority": 2,
+          "deadline_hr": 10,
+          "weight_kg": 4,
+          "value": 202,
+          "destination": "Hub_38"
+        },
+        {
+          "parcel_id": "PKT_1088",
+          "priority": 5,
+          "deadline_hr": 3.5,
+          "weight_kg": 4,
+          "value": 67,
+          "destination": "Hub_39"
+        },
+        {
+          "parcel_id": "PKT_1089",
+          "priority": 1,
+          "deadline_hr": 1.5,
+          "weight_kg": 8,
+          "value": 186,
+          "destination": "Hub_40"
+        },
+        {
+          "parcel_id": "PKT_1090",
+          "priority": 2,
+          "deadline_hr": 6,
+          "weight_kg": 10,
+          "value": 79,
+          "destination": "Hub_41"
+        },
+        {
+          "parcel_id": "PKT_1091",
+          "priority": 7,
+          "deadline_hr": 6.4,
+          "weight_kg": 4,
+          "value": 67,
+          "destination": "Hub_42"
+        },
+        {
+          "parcel_id": "PKT_1092",
+          "priority": 1,
+          "deadline_hr": 10.8,
+          "weight_kg": 2,
+          "value": 229,
+          "destination": "Hub_43"
+        },
+        {
+          "parcel_id": "PKT_1093",
+          "priority": 7,
+          "deadline_hr": 3.4,
+          "weight_kg": 9,
+          "value": 148,
+          "destination": "Hub_44"
+        },
+        {
+          "parcel_id": "PKT_1094",
+          "priority": 1,
+          "deadline_hr": 7.1,
+          "weight_kg": 2,
+          "value": 146,
+          "destination": "Hub_45"
+        },
+        {
+          "parcel_id": "PKT_1095",
+          "priority": 3,
+          "deadline_hr": 9.8,
+          "weight_kg": 9,
+          "value": 173,
+          "destination": "Hub_46"
+        },
+        {
+          "parcel_id": "PKT_1096",
+          "priority": 10,
+          "deadline_hr": 4.5,
+          "weight_kg": 8,
+          "value": 186,
+          "destination": "Hub_47"
+        },
+        {
+          "parcel_id": "PKT_1097",
+          "priority": 9,
+          "deadline_hr": 5.7,
+          "weight_kg": 9,
+          "value": 144,
+          "destination": "Hub_48"
+        },
+        {
+          "parcel_id": "PKT_1098",
+          "priority": 3,
+          "deadline_hr": 9.2,
+          "weight_kg": 8,
+          "value": 145,
+          "destination": "Hub_49"
+        },
+        {
+          "parcel_id": "PKT_1099",
+          "priority": 5,
+          "deadline_hr": 9.3,
+          "weight_kg": 5,
+          "value": 226,
+          "destination": "Hub_50"
+        },
+        {
+          "parcel_id": "PKT_1100",
+          "priority": 9,
+          "deadline_hr": 6.3,
+          "weight_kg": 4,
+          "value": 100,
+          "destination": "Hub_1"
+        },
+        {
+          "parcel_id": "PKT_1101",
+          "priority": 8,
+          "deadline_hr": 1.9,
+          "weight_kg": 5,
+          "value": 90,
+          "destination": "Hub_2"
+        },
+        {
+          "parcel_id": "PKT_1102",
+          "priority": 5,
+          "deadline_hr": 4.7,
+          "weight_kg": 9,
+          "value": 50,
+          "destination": "Hub_3"
+        },
+        {
+          "parcel_id": "PKT_1103",
+          "priority": 3,
+          "deadline_hr": 2.7,
+          "weight_kg": 7,
+          "value": 207,
+          "destination": "Hub_4"
+        },
+        {
+          "parcel_id": "PKT_1104",
+          "priority": 3,
+          "deadline_hr": 8.8,
+          "weight_kg": 2,
+          "value": 136,
+          "destination": "Hub_5"
+        },
+        {
+          "parcel_id": "PKT_1105",
+          "priority": 7,
+          "deadline_hr": 4.6,
+          "weight_kg": 8,
+          "value": 136,
+          "destination": "Hub_6"
+        },
+        {
+          "parcel_id": "PKT_1106",
+          "priority": 1,
+          "deadline_hr": 3.3,
+          "weight_kg": 7,
+          "value": 129,
+          "destination": "Hub_7"
+        },
+        {
+          "parcel_id": "PKT_1107",
+          "priority": 10,
+          "deadline_hr": 11.4,
+          "weight_kg": 1,
+          "value": 249,
+          "destination": "Hub_8"
+        },
+        {
+          "parcel_id": "PKT_1108",
+          "priority": 10,
+          "deadline_hr": 5.2,
+          "weight_kg": 1,
+          "value": 120,
+          "destination": "Hub_9"
+        },
+        {
+          "parcel_id": "PKT_1109",
+          "priority": 5,
+          "deadline_hr": 9.3,
+          "weight_kg": 7,
+          "value": 167,
+          "destination": "Hub_10"
+        },
+        {
+          "parcel_id": "PKT_1110",
+          "priority": 9,
+          "deadline_hr": 9.8,
+          "weight_kg": 4,
+          "value": 154,
+          "destination": "Hub_11"
+        },
+        {
+          "parcel_id": "PKT_1111",
+          "priority": 4,
+          "deadline_hr": 4,
+          "weight_kg": 8,
+          "value": 37,
+          "destination": "Hub_12"
+        },
+        {
+          "parcel_id": "PKT_1112",
+          "priority": 7,
+          "deadline_hr": 4.7,
+          "weight_kg": 7,
+          "value": 215,
+          "destination": "Hub_13"
+        },
+        {
+          "parcel_id": "PKT_1113",
+          "priority": 3,
+          "deadline_hr": 10.2,
+          "weight_kg": 3,
+          "value": 189,
+          "destination": "Hub_14"
+        },
+        {
+          "parcel_id": "PKT_1114",
+          "priority": 9,
+          "deadline_hr": 1.3,
+          "weight_kg": 7,
+          "value": 181,
+          "destination": "Hub_15"
+        },
+        {
+          "parcel_id": "PKT_1115",
+          "priority": 10,
+          "deadline_hr": 8.3,
+          "weight_kg": 2,
+          "value": 194,
+          "destination": "Hub_16"
+        },
+        {
+          "parcel_id": "PKT_1116",
+          "priority": 7,
+          "deadline_hr": 2.5,
+          "weight_kg": 8,
+          "value": 76,
+          "destination": "Hub_17"
+        },
+        {
+          "parcel_id": "PKT_1117",
+          "priority": 1,
+          "deadline_hr": 3.9,
+          "weight_kg": 6,
+          "value": 84,
+          "destination": "Hub_18"
+        },
+        {
+          "parcel_id": "PKT_1118",
+          "priority": 8,
+          "deadline_hr": 4.6,
+          "weight_kg": 7,
+          "value": 101,
+          "destination": "Hub_19"
+        },
+        {
+          "parcel_id": "PKT_1119",
+          "priority": 7,
+          "deadline_hr": 3.8,
+          "weight_kg": 2,
+          "value": 150,
+          "destination": "Hub_20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "run_1796100362435",
+    "timestamp": "2026-12-01T04:46:02.437Z",
+    "scenario_name": "Small city courier network (6 nodes, 8 parcels)",
+    "dataset_id": "small_dataset",
+    "depot": "Depot",
+    "capacity_kg": 15,
+    "parcel_count": 8,
+    "selected_count": 4,
+    "selected_ids": [
+      "P103",
+      "P101",
+      "P108",
+      "P105"
+    ],
+    "total_weight_kg": 14,
+    "max_dp_value": 410,
+    "route_nodes": [
+      "Depot",
+      "Sector_A",
+      "Sector_C",
+      "Sector_E",
+      "Sector_E",
+      "Depot"
+    ],
+    "total_route_cost": 28,
+    "two_opt_cost": 28,
+    "timings_ms": {
+      "merge_sort_ms": 0.0269,
+      "knapsack_dp_ms": 0.1624,
+      "routing_ms": 0.2223,
+      "total_ms": 0.4116
+    },
+    "snapshot": {
+      "description": "Small city courier network (6 nodes, 8 parcels)",
+      "depot": "Depot",
+      "capacity_kg": 15,
+      "nodes": [
+        "Depot",
+        "Sector_A",
+        "Sector_B",
+        "Sector_C",
+        "Sector_D",
+        "Sector_E"
+      ],
+      "edges": [
+        [
+          "Depot",
+          "Sector_A",
+          4
+        ],
+        [
+          "Depot",
+          "Sector_B",
+          7
+        ],
+        [
+          "Sector_A",
+          "Sector_B",
+          2
+        ],
+        [
+          "Sector_A",
+          "Sector_C",
+          6
+        ],
+        [
+          "Sector_B",
+          "Sector_C",
+          3
+        ],
+        [
+          "Sector_B",
+          "Sector_D",
+          8
+        ],
+        [
+          "Sector_C",
+          "Sector_D",
+          4
+        ],
+        [
+          "Sector_C",
+          "Sector_E",
+          5
+        ],
+        [
+          "Sector_D",
+          "Sector_E",
+          3
+        ]
+      ],
+      "parcels": [
+        {
+          "parcel_id": "P101",
+          "priority": 9,
+          "deadline_hr": 2,
+          "weight_kg": 4,
+          "value": 120,
+          "destination": "Sector_A"
+        },
+        {
+          "parcel_id": "P102",
+          "priority": 7,
+          "deadline_hr": 4,
+          "weight_kg": 5,
+          "value": 100,
+          "destination": "Sector_B"
+        },
+        {
+          "parcel_id": "P103",
+          "priority": 9,
+          "deadline_hr": 1.5,
+          "weight_kg": 3,
+          "value": 95,
+          "destination": "Sector_C"
+        },
+        {
+          "parcel_id": "P104",
+          "priority": 5,
+          "deadline_hr": 6,
+          "weight_kg": 6,
+          "value": 110,
+          "destination": "Sector_D"
+        },
+        {
+          "parcel_id": "P105",
+          "priority": 8,
+          "deadline_hr": 3,
+          "weight_kg": 4,
+          "value": 105,
+          "destination": "Sector_E"
+        },
+        {
+          "parcel_id": "P106",
+          "priority": 10,
+          "deadline_hr": 1,
+          "weight_kg": 2,
+          "value": 85,
+          "destination": "Sector_B"
+        },
+        {
+          "parcel_id": "P107",
+          "priority": 6,
+          "deadline_hr": 5,
+          "weight_kg": 7,
+          "value": 130,
+          "destination": "Sector_D"
+        },
+        {
+          "parcel_id": "P108",
+          "priority": 8,
+          "deadline_hr": 2.5,
+          "weight_kg": 3,
+          "value": 90,
+          "destination": "Sector_E"
+        }
+      ]
+    }
+  }
+]

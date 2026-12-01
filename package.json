@@ -1,0 +1,19 @@
+{
+  "name": "mini-courier-planner-web",
+  "version": "1.0.0",
+  "description": "Dynamic UI/UX Dispatch Studio & Algorithmic Visualizer for Mini-Courier Planner (DAA Capstone ETCCDA302)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "algorithms",
+    "merge-sort",
+    "knapsack",
+    "dijkstra",
+    "tsp",
+    "logistics",
+    "visualizer"
+  ],
+  "license": "MIT"
+}
